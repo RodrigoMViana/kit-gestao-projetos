@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Gestão de Projetos de TI — De R$ 67 por R$ 37</title>
+<meta name="description" content="Prazos, tarefas, orçamento, qualidade, SLA e indicadores do seu projeto de TI organizados em um único lugar. Estrutura pronta, simples e visual. De R$ 67 por apenas R$ 37.">
+<meta property="og:title" content="Kit de Gestão de Projetos de TI">
+<meta property="og:description" content="Menos tempo criando controles. Mais tempo gerenciando o projeto.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0b1225">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f172a; --ink-2:#334155; --ink-3:#64748b;
+  --line:#e2e8f0; --surface:#ffffff; --surface-2:#f6f8fc;
+  --brand:#1d4ed8; --brand-2:#3b82f6;
+  --cta:#16a34a; --cta-hover:#15803d;
+  --red:#dc2626;
+  --radius:16px; --radius-lg:24px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.14);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--surface-2); color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:inherit}
+.wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 22px}
+section{padding:86px 0}
+.sec-tag{
+  display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--brand); background:#e8efff;
+  padding:7px 14px; border-radius:999px; margin-bottom:18px;
+}
+h1,h2,h3{line-height:1.15; margin:0 0 16px; letter-spacing:-.02em}
+h1{font-size:clamp(32px,5.2vw,54px); font-weight:900}
+h2{font-size:clamp(27px,3.8vw,40px); font-weight:800}
+h3{font-size:20px; font-weight:800}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,2vw,20px); color:var(--ink-2)}
+.center{text-align:center}
+.mx{max-width:760px; margin-left:auto; margin-right:auto}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:linear-gradient(180deg,#22c55e,var(--cta));
+  color:#fff; font-weight:800; font-size:clamp(15px,2vw,18px);
+  text-decoration:none; padding:20px 34px; border-radius:14px; border:0;
+  box-shadow:0 10px 26px rgba(22,163,74,.34); cursor:pointer;
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+  text-align:center; line-height:1.25;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 16px 34px rgba(22,163,74,.42); background:linear-gradient(180deg,#22c55e,var(--cta-hover))}
+.btn:active{transform:translateY(0)}
+.btn-wide{width:100%; max-width:540px}
+.btn-sm{padding:12px 20px; font-size:14.5px; border-radius:11px; box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.cta-block{display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:28px}
+.cta-note{font-size:13.5px; color:var(--ink-3); text-align:center}
+
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  background:rgba(11,18,37,.94); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transform:translateY(-100%); transition:transform .3s ease;
+}
+.topbar.on{transform:none}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:12px; padding-bottom:12px}
+.topbar .tb-txt{display:flex; flex-direction:column; line-height:1.35}
+.topbar b{color:#fff; font-size:15px; font-weight:700}
+.topbar small{color:#94a3b8; font-size:12.5px}
+.topbar small s{color:#64748b}
+.topbar small i{color:#7ee2a8; font-style:normal; font-weight:800}
+
+.hero{
+  background:
+    radial-gradient(1000px 520px at 85% -5%, rgba(59,130,246,.28), transparent 60%),
+    radial-gradient(760px 420px at 5% 105%, rgba(22,163,74,.20), transparent 60%),
+    linear-gradient(180deg,#0b1225,#111a33);
+  color:#e8eefc; padding:92px 0 78px; position:relative; overflow:hidden;
+}
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);
+}
+.hero .wrap{position:relative; z-index:1}
+.hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:52px; align-items:center}
+.pill{
+  display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:700;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+  color:#cfe0ff; padding:8px 15px; border-radius:999px; margin-bottom:22px;
+}
+.hero h1{color:#fff}
+.hero h1 .hl{background:linear-gradient(180deg,transparent 62%,rgba(34,197,94,.42) 62%); padding:0 4px}
+.hero .lead{color:#c2cfe6; max-width:600px}
+.hero-list{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:11px}
+.hero-list li{display:flex; gap:11px; align-items:flex-start; color:#cbd8ef; font-size:15.5px}
+.hero-list .x{color:#f87171; font-weight:900; flex:0 0 auto}
+
+.offer-card{
+  background:#fff; color:var(--ink); border-radius:var(--radius-lg);
+  padding:32px 28px; box-shadow:var(--shadow-lg);
+}
+.ribbon{
+  display:inline-block; background:#fef3c7; color:#92400e; font-weight:800;
+  font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:7px 13px; border-radius:999px; margin-bottom:16px;
+}
+.price-row{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin:6px 0 10px}
+.price-old{font-size:20px; color:var(--ink-3); text-decoration:line-through; font-weight:600}
+.price-new{font-size:56px; font-weight:900; letter-spacing:-.03em; line-height:1}
+.price-new small{font-size:22px; font-weight:800; vertical-align:super; margin-right:2px}
+.save{display:inline-block; background:#dcfce7; color:#166534; font-weight:800; font-size:13px; padding:6px 12px; border-radius:8px}
+.offer-card ul{list-style:none; padding:0; margin:20px 0 22px; display:grid; gap:10px}
+.offer-card ul li{display:flex; gap:10px; font-size:15px; color:var(--ink-2)}
+.check{color:var(--cta); font-weight:900; flex:0 0 auto}
+
+.grid{display:grid; gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
+.card h3{margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+
+.sec-problem{background:var(--surface)}
+.pain{display:flex; gap:14px; align-items:flex-start; padding:18px 20px; background:#fff5f5; border:1px solid #fee2e2; border-radius:14px}
+.pain .ic{font-size:20px; line-height:1.3}
+.pain p{margin:0; font-size:15.5px; color:#7f1d1d}
+.quote-box{margin-top:22px; display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+.quote{background:var(--surface-2); border-left:4px solid var(--brand-2); border-radius:12px; padding:20px}
+.quote .who{font-size:12.5px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--brand); margin-bottom:8px}
+.quote .q{font-size:17px; font-weight:700; margin-bottom:8px}
+.quote .a{font-size:14.5px; color:var(--ink-3); margin:0}
+.punch{margin-top:40px; text-align:center; font-size:clamp(20px,2.6vw,27px); font-weight:800; letter-spacing:-.02em}
+.punch span{color:var(--brand)}
+
+.chips{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px}
+.chip{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:18px 16px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:15px;
+  box-shadow:0 1px 2px rgba(15,23,42,.05); transition:transform .16s ease, box-shadow .16s ease, border-color .16s;
+}
+.chip:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#c7d7fb}
+.chip .e{font-size:21px}
+
+.banner{background:linear-gradient(120deg,#0b1225,#1e3a8a); color:#fff; text-align:center; padding:64px 0}
+.banner h2{color:#fff; margin-bottom:6px}
+.banner p{color:#bfd0f0; margin:0; font-size:18px}
+
+.module{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:34px; box-shadow:var(--shadow); display:grid; grid-template-columns:auto 1fr; gap:26px;
+}
+.module + .module{margin-top:22px}
+.mod-num{
+  width:64px; height:64px; border-radius:18px; display:grid; place-items:center;
+  background:linear-gradient(160deg,var(--brand-2),var(--brand)); color:#fff;
+  font-weight:900; font-size:22px; box-shadow:0 10px 22px rgba(29,78,216,.3);
+}
+.mod-list{list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.mod-list li{display:flex; gap:9px; font-size:15px; color:var(--ink-2); background:var(--surface-2); border-radius:10px; padding:10px 13px}
+.result{margin-top:18px; padding:16px 18px; border-radius:12px; background:#eff6ff; border:1px solid #dbeafe; font-size:15.5px; color:#1e3a8a}
+.result b{color:#1d4ed8}
+.orc{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:18px}
+.orc .col{background:var(--surface-2); border-radius:12px; padding:16px 18px}
+.orc .col h4{margin:0 0 10px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.orc .col ul{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:15px; color:var(--ink-2)}
+
+.sec-dash{background:linear-gradient(180deg,#0b1225,#152046); color:#e8eefc}
+.sec-dash h2{color:#fff}
+.sec-dash .lead{color:#b9c8e6}
+.sec-dash .sec-tag{background:rgba(255,255,255,.1); color:#a9c4ff}
+.kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px}
+.kpi{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:16px; padding:22px}
+.kpi .lbl{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#9fb3d8; font-weight:700}
+.kpi .val{font-size:34px; font-weight:900; letter-spacing:-.02em; margin:8px 0 10px; color:#fff}
+.kpi .bar{height:8px; border-radius:99px; background:rgba(255,255,255,.13); overflow:hidden}
+.kpi .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#22c55e,#4ade80); width:0; transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.kpi.warn .bar i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.kpi.info .bar i{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+.kpi .sub{font-size:13px; color:#9fb3d8; margin-top:9px}
+.dash-ask{margin-top:34px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+.dash-ask div{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:14px; padding:20px 22px; font-size:19px; font-weight:800; color:#fff}
+.dash-ask div span{display:block; font-size:13.5px; font-weight:600; color:#9fb3d8; margin-top:6px}
+
+.benefit{display:flex; gap:14px; align-items:flex-start}
+.benefit .ic{flex:0 0 auto; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; background:#dcfce7; color:#166534; font-weight:900}
+.benefit h3{font-size:17px; margin-bottom:4px}
+.benefit p{font-size:15px; color:var(--ink-3); margin:0}
+
+.ba{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:34px}
+.ba .box{border-radius:var(--radius-lg); padding:30px; border:1px solid var(--line)}
+.ba .before{background:#fff7f7; border-color:#fecaca}
+.ba .after{background:#f2fdf6; border-color:#bbf7d0}
+.ba h3{display:flex; align-items:center; gap:10px; font-size:19px}
+.ba ul{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:11px}
+.ba li{display:flex; gap:11px; font-size:15.5px; color:var(--ink-2)}
+.ba .before li span{color:var(--red); font-weight:900}
+.ba .after li span{color:var(--cta); font-weight:900}
+
+.tags{display:flex; flex-wrap:wrap; gap:11px; margin-top:28px; justify-content:center}
+.tag{background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:11px 19px; font-weight:700; font-size:15px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+
+.acc{border:1px solid var(--line); background:var(--surface); border-radius:14px; overflow:hidden}
+.acc + .acc{margin-top:12px}
+.acc summary{cursor:pointer; list-style:none; padding:20px 56px 20px 22px; font-weight:700; font-size:17px; position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+"; position:absolute; right:22px; top:50%; transform:translateY(-50%); font-size:26px; font-weight:700; color:var(--brand)}
+.acc[open] summary::after{content:"\2013"}
+.acc .body{padding:0 22px 22px; color:var(--ink-2); font-size:15.5px}
+.acc .body p:last-child{margin-bottom:0}
+.acc .body ul{margin:10px 0 0; padding-left:20px; display:grid; gap:6px}
+
+.testi{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.stars{color:#f59e0b; font-size:16px; letter-spacing:2px; margin-bottom:12px}
+.testi p{font-size:16px; color:var(--ink-2); font-style:italic; flex:1}
+.testi .author{margin:14px 0 0; font-style:normal; font-weight:800; font-size:14.5px; flex:0}
+.testi .author span{display:block; font-weight:600; color:var(--ink-3); font-size:13.5px}
+
+.sec-offer{background:linear-gradient(180deg,#f6f8fc,#e9eff9)}
+.offer-final{
+  max-width:720px; margin:0 auto; background:var(--surface); border-radius:28px;
+  border:1px solid var(--line); box-shadow:var(--shadow-lg); padding:44px 38px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.offer-final::before{content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--brand-2),var(--cta))}
+.offer-final ul{list-style:none; padding:0; margin:24px auto; display:grid; grid-template-columns:repeat(2,1fr); gap:11px; text-align:left; max-width:560px}
+.offer-final ul li{display:flex; gap:10px; font-size:15.5px; color:var(--ink-2)}
+.offer-final .price-row{justify-content:center; margin-top:18px}
+
+.anchor-list{list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(2,1fr); gap:11px}
+.anchor-list li{display:flex; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:15px}
+
+.flow{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:30px}
+.flow .step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 24px; font-weight:800; letter-spacing:.06em; font-size:15px; box-shadow:var(--shadow)}
+.flow .arw{color:var(--brand); font-weight:900; font-size:20px}
+
+.final{background:radial-gradient(900px 480px at 50% 0%, rgba(59,130,246,.28), transparent 62%), linear-gradient(180deg,#0b1225,#111a33); color:#fff; text-align:center}
+.final h2{color:#fff}
+.final .lead{color:#c2cfe6}
+.final .words{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px 0 18px}
+.final .words span{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:10px 18px; font-weight:800; letter-spacing:.08em; font-size:14px; color:#dbe6fb}
+.final .price-row{justify-content:center}
+.final .price-old{color:#94a3b8}
+
+footer{background:#080d1a; color:#7c8aa5; padding:38px 0; font-size:13.5px; text-align:center}
+footer a{color:#a9c4ff; text-decoration:none}
+
+.mobile-cta{
+  position:fixed; left:0; right:0; bottom:0; z-index:70; display:none;
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97); border-top:1px solid var(--line);
+  box-shadow:0 -6px 22px rgba(15,23,42,.12);
+}
+.mobile-cta .btn{width:100%; padding:16px}
+
+.rv{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1; transform:none}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; gap:36px}
+  .g3,.g4,.chips,.quote-box,.kpis,.mod-list{grid-template-columns:repeat(2,1fr)}
+  .module{grid-template-columns:1fr; gap:18px; padding:28px 24px}
+  .ba,.orc,.dash-ask{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px; padding-bottom:80px}
+  section{padding:60px 0}
+  .g2,.g3,.g4,.chips,.quote-box,.kpis,.mod-list,.anchor-list,.offer-final ul{grid-template-columns:1fr}
+  .price-new{font-size:46px}
+  .offer-final{padding:32px 22px}
+  .topbar{display:none}
+  .mobile-cta{display:block}
+  .flow .arw{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; animation:none !important}
+  .rv{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== BARRA FIXA ===================== -->
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <div class="tb-txt">
+      <b>Kit de Gestão de Projetos de TI</b>
+      <small><s>R$ 67,00</s> &nbsp;→&nbsp; <i>R$ 37,00</i></small>
+    </div>
+    <a class="btn btn-sm" href="https://pay.kiwify.com.br/ah25cHM">QUERO MEU KIT</a>
+  </div>
+</div>
+
+<!-- ===================== 1. HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">📊 Ferramenta pronta em Excel · Projetos de TI</span>
+        <h1>Pare de controlar seus projetos de TI <span class="hl">no improviso</span>.</h1>
+        <p class="lead">Tenha prazos, tarefas, orçamento, qualidade e indicadores do seu projeto organizados em um único lugar — de forma simples, visual e fácil de usar.</p>
+        <p class="lead" style="font-size:16px">Uma ferramenta prática para profissionais que precisam acompanhar projetos de TI com mais controle, organização e visão do que realmente está acontecendo.</p>
+        <ul class="hero-list">
+          <li><span class="x">✕</span><span>Sem precisar montar uma planilha do zero.</span></li>
+          <li><span class="x">✕</span><span>Sem perder horas criando fórmulas e dashboards.</span></li>
+          <li><span class="x">✕</span><span>Sem depender de dezenas de arquivos espalhados.</span></li>
+        </ul>
+      </div>
+
+      <div class="offer-card">
+        <span class="ribbon">Oferta por tempo limitado</span>
+        <div class="price-row">
+          <span class="price-old">De R$ 67,00</span>
+        </div>
+        <div class="price-row" style="margin-top:-6px">
+          <span class="price-new"><small>R$</small>37<small style="font-size:20px">,00</small></span>
+          <span class="save">Economize R$ 30</span>
+        </div>
+        <ul>
+          <li><span class="check">✓</span> Configuração do projeto</li>
+          <li><span class="check">✓</span> Cronograma e backlog</li>
+          <li><span class="check">✓</span> Controle financeiro e projeções</li>
+          <li><span class="check">✓</span> Qualidade, SLA e retrabalho</li>
+          <li><span class="check">✓</span> Dashboard executivo</li>
+        </ul>
+        <a class="btn btn-wide" href="https://pay.kiwify.com.br/ah25cHM">QUERO MEU KIT DE GESTÃO POR R$ 37</a>
+        <p class="cta-note" style="margin:14px 0 0">🔒 Acesso pelo checkout após a compra.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 2. PROBLEMA ===================== -->
+<section class="sec-problem">
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">O problema</span>
+      <h2>Se você gerencia projetos de TI, provavelmente já passou por isso…</h2>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:34px">
+      <div class="pain"><span class="ic">⏳</span><p>O prazo está apertando, mas você não sabe exatamente onde está o atraso.</p></div>
+      <div class="pain"><span class="ic">💸</span><p>O orçamento está sendo consumido, mas é difícil enxergar onde o dinheiro está indo.</p></div>
+      <div class="pain"><span class="ic">🧩</span><p>As tarefas estão espalhadas em diferentes controles.</p></div>
+      <div class="pain"><span class="ic">📂</span><p>Cada resposta exige abrir várias planilhas, sistemas e mensagens.</p></div>
+    </div>
+
+    <div class="quote-box rv">
+      <div class="quote">
+        <div class="who">O cliente pergunta</div>
+        <p class="q">“Como está o projeto?”</p>
+        <p class="a">E você precisa abrir várias planilhas, sistemas e mensagens para conseguir responder.</p>
+      </div>
+      <div class="quote">
+        <div class="who">O gestor pergunta</div>
+        <p class="q">“Estamos dentro do orçamento?”</p>
+        <p class="a">E você precisa fazer contas manualmente.</p>
+      </div>
+      <div class="quote">
+        <div class="who">A equipe pergunta</div>
+        <p class="q">“Qual é a prioridade?”</p>
+        <p class="a">E nem sempre existe uma visão centralizada.</p>
+      </div>
+    </div>
+
+    <p class="punch rv">O problema não é falta de esforço.<br><span>É falta de uma visão organizada do projeto.</span></p>
+  </div>
+</section>
+
+<!-- ===================== 3. APRESENTAÇÃO DO KIT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">A solução</span>
+      <h2>Uma única ferramenta para enxergar o projeto de ponta a ponta</h2>
+      <p class="lead">O <b>Kit de Gestão de Projetos de TI</b> foi desenvolvido para facilitar o acompanhamento dos principais aspectos de um projeto. Você consegue organizar e acompanhar:</p>
+    </div>
+
+    <div class="chips rv">
+      <div class="chip"><span class="e">📅</span> Cronograma</div>
+      <div class="chip"><span class="e">✅</span> Backlog e tarefas</div>
+      <div class="chip"><span class="e">👥</span> Responsáveis</div>
+      <div class="chip"><span class="e">💰</span> Orçamento e realizado</div>
+      <div class="chip"><span class="e">📊</span> Indicadores financeiros</div>
+      <div class="chip"><span class="e">🔮</span> Projeções</div>
+      <div class="chip"><span class="e">🐞</span> Qualidade e incidentes</div>
+      <div class="chip"><span class="e">⏱️</span> SLA</div>
+      <div class="chip"><span class="e">🔄</span> Retrabalho</div>
+      <div class="chip"><span class="e">📈</span> Indicadores de desempenho</div>
+      <div class="chip"><span class="e">🚦</span> Status do projeto</div>
+      <div class="chip"><span class="e">📋</span> Dashboard executivo</div>
+    </div>
+
+    <p class="center rv" style="margin-top:26px; font-size:17px; color:var(--ink-3)">Tudo organizado em uma estrutura simples e prática.</p>
+  </div>
+</section>
+
+<!-- ===================== 4. BENEFÍCIO CENTRAL ===================== -->
+<section class="banner">
+  <div class="wrap">
+    <span class="ribbon" style="background:rgba(255,255,255,.12); color:#cfe0ff">Simplicidade + controle</span>
+    <h2>Você não precisa ser especialista em Excel para começar</h2>
+    <p style="max-width:720px; margin:14px auto 22px">Você preenche as informações necessárias e utiliza os controles e indicadores para acompanhar a evolução do projeto. Porque uma boa ferramenta de gestão não deve complicar seu trabalho — ela deve facilitar.</p>
+    <p style="font-size:clamp(20px,2.8vw,28px); font-weight:900; color:#fff; letter-spacing:-.02em">Menos tempo criando controles.<br>Mais tempo gerenciando o projeto.</p>
+  </div>
+</section>
+
+<!-- ===================== 5. O QUE VOCÊ RECEBE ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">O que você recebe</span>
+      <h2>Conheça as principais áreas do Kit</h2>
+    </div>
+
+    <div style="margin-top:38px">
+
+      <div class="module rv">
+        <div class="mod-num">01</div>
+        <div>
+          <h3>Configuração do projeto</h3>
+          <p style="color:var(--ink-3)">Comece organizando as informações principais. Tudo começa com uma visão estruturada do projeto.</p>
+          <ul class="mod-list">
+            <li><span class="check">✓</span> Nome do projeto</li>
+            <li><span class="check">✓</span> Cliente</li>
+            <li><span class="check">✓</span> Gerente responsável</li>
+            <li><span class="check">✓</span> Data de início</li>
+            <li><span class="check">✓</span> Data planejada de término</li>
+            <li><span class="check">✓</span> Orçamento</li>
+            <li><span class="check">✓</span> Valor-hora médio</li>
+            <li><span class="check">✓</span> Meta de entregas</li>
+            <li><span class="check">✓</span> Receita do contrato</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module rv">
+        <div class="mod-num">02</div>
+        <div>
+          <h3>Cronograma</h3>
+          <p style="color:var(--ink-3)">Tenha uma visão clara das fases e atividades do projeto.</p>
+          <ul class="mod-list">
+            <li><span class="check">✓</span> Fases</li>
+            <li><span class="check">✓</span> Atividades</li>
+            <li><span class="check">✓</span> Responsáveis</li>
+            <li><span class="check">✓</span> Início planejado</li>
+            <li><span class="check">✓</span> Fim planejado</li>
+            <li><span class="check">✓</span> Início real</li>
+            <li><span class="check">✓</span> Fim real</li>
+            <li><span class="check">✓</span> Percentual concluído</li>
+          </ul>
+          <div class="result"><b>Resultado:</b> você identifica rapidamente o que já foi feito, o que está em andamento e o que precisa de atenção.</div>
+        </div>
+      </div>
+
+      <div class="module rv">
+        <div class="mod-num">03</div>
+        <div>
+          <h3>Backlog</h3>
+          <p style="color:var(--ink-3)">Organize as tarefas do projeto em um único lugar.</p>
+          <ul class="mod-list">
+            <li><span class="check">✓</span> ID da tarefa</li>
+            <li><span class="check">✓</span> Atividade</li>
+            <li><span class="check">✓</span> Módulo</li>
+            <li><span class="check">✓</span> Prioridade</li>
+            <li><span class="check">✓</span> Responsável</li>
+            <li><span class="check">✓</span> Estimativa de horas</li>
+            <li><span class="check">✓</span> Horas realizadas</li>
+            <li><span class="check">✓</span> Desvios</li>
+          </ul>
+          <div class="result"><b>O benefício:</b> você deixa de olhar apenas para “tarefas” e passa a enxergar também estimativa × realizado e possíveis desvios.</div>
+        </div>
+      </div>
+
+      <div class="module rv">
+        <div class="mod-num">04</div>
+        <div>
+          <h3>Controle financeiro</h3>
+          <p style="color:var(--ink-3)">Uma das áreas mais importantes para quem gerencia projetos: compare <b>orçado × realizado</b> por categoria.</p>
+          <div class="orc">
+            <div class="col">
+              <h4>Categorias acompanhadas</h4>
+              <ul>
+                <li>• Pessoal</li>
+                <li>• Infraestrutura / Cloud</li>
+                <li>• Licenças</li>
+                <li>• Terceiros</li>
+                <li>• Outros</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h4>Visões geradas</h4>
+              <ul>
+                <li>• Total orçado × total realizado</li>
+                <li>• Saldo disponível</li>
+                <li>• Percentual consumido</li>
+                <li>• Projeção mensal (Rolling Forecast)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="result">Porque projeto bem gerenciado não é apenas projeto entregue. <b>É projeto entregue com controle financeiro.</b></div>
+        </div>
+      </div>
+
+      <div class="module rv">
+        <div class="mod-num">05</div>
+        <div>
+          <h3>Qualidade e SLA</h3>
+          <p style="color:var(--ink-3)">Acompanhe os eventos de qualidade do projeto.</p>
+          <ul class="mod-list">
+            <li><span class="check">✓</span> Bugs</li>
+            <li><span class="check">✓</span> Incidentes</li>
+            <li><span class="check">✓</span> Melhorias</li>
+            <li><span class="check">✓</span> Severidade</li>
+            <li><span class="check">✓</span> Datas</li>
+            <li><span class="check">✓</span> Prazo</li>
+            <li><span class="check">✓</span> Resolução</li>
+            <li><span class="check">✓</span> Cumprimento de SLA</li>
+            <li><span class="check">✓</span> Retrabalho</li>
+          </ul>
+          <div class="result">Assim você consegue responder: <b>quantos problemas temos? quais são críticos? estamos cumprindo o SLA? existe retrabalho?</b></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-block rv">
+      <a class="btn btn-wide" href="https://pay.kiwify.com.br/ah25cHM">QUERO TER MAIS CONTROLE DOS MEUS PROJETOS</a>
+      <p class="cta-note">De R$ 67,00 por apenas R$ 37,00 · acesso pelo checkout após a compra</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. DASHBOARD ===================== -->
+<section class="sec-dash">
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">O grande diferencial</span>
+      <h2>E todas essas informações chegam ao Dashboard</h2>
+      <p class="lead">Você não precisa navegar por dezenas de informações para entender o projeto. O Dashboard reúne os indicadores importantes em uma visão executiva.</p>
+    </div>
+
+    <div class="kpis rv" id="kpis">
+      <div class="kpi info">
+        <div class="lbl">% do projeto concluído</div>
+        <div class="val" data-count="68" data-suffix="%">0%</div>
+        <div class="bar"><i data-w="68"></i></div>
+        <div class="sub">Cronograma × execução real</div>
+      </div>
+      <div class="kpi warn">
+        <div class="lbl">% do orçamento consumido</div>
+        <div class="val" data-count="74" data-suffix="%">0%</div>
+        <div class="bar"><i data-w="74"></i></div>
+        <div class="sub">Orçado × realizado + saldo</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">% de SLA cumprido</div>
+        <div class="val" data-count="92" data-suffix="%">0%</div>
+        <div class="bar"><i data-w="92"></i></div>
+        <div class="sub">Ocorrências dentro do prazo</div>
+      </div>
+      <div class="kpi info">
+        <div class="lbl">Total orçado</div>
+        <div class="val">R$ ———</div>
+        <div class="bar"><i data-w="100"></i></div>
+        <div class="sub">Consolidado por categoria</div>
+      </div>
+      <div class="kpi warn">
+        <div class="lbl">Total realizado</div>
+        <div class="val">R$ ———</div>
+        <div class="bar"><i data-w="82"></i></div>
+        <div class="sub">Acompanhamento mês a mês</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Produção vs meta</div>
+        <div class="val" data-count="105" data-suffix="%">0%</div>
+        <div class="bar"><i data-w="100"></i></div>
+        <div class="sub">Entregas realizadas × meta</div>
+      </div>
+    </div>
+    <p class="center" style="font-size:13px; color:#7f92b5; margin-top:14px">Valores ilustrativos — os indicadores são calculados a partir das informações que você preenche.</p>
+
+    <div class="dash-ask rv">
+      <div>“Como está o projeto?”<span>Uma visão rápida, sem abrir dez arquivos.</span></div>
+      <div>“Onde preciso agir agora?”<span>Os desvios aparecem antes de virarem crise.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. BENEFÍCIOS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Benefícios</span>
+      <h2>Imagine ter esse nível de controle sem construir tudo do zero</h2>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:34px">
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Economizar tempo</h3><p>Não precisa começar uma planilha de gestão do zero.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Organizar melhor suas informações</h3><p>Tudo fica estruturado em uma única ferramenta.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Ter mais visibilidade</h3><p>Acompanhe prazo, produção, orçamento e qualidade.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Identificar desvios</h3><p>Compare planejamento e execução para perceber problemas antes que cresçam.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Melhorar suas reuniões</h3><p>Chegue com informações organizadas e indicadores para apoiar decisões.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Facilitar o acompanhamento executivo</h3><p>Tenha uma visão resumida do projeto através do Dashboard.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Decidir com mais segurança</h3><p>Em vez de depender apenas de percepção, tenha dados para apoiar suas decisões.</p></div></div>
+      <div class="card benefit"><div class="ic">✓</div><div><h3>Ter uma ferramenta simples</h3><p>Sem transformar a gestão em um processo complicado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. ANTES x DEPOIS ===================== -->
+<section style="background:var(--surface)">
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Antes e depois</span>
+      <h2>A diferença entre controlar no improviso e ter uma estrutura pronta</h2>
+    </div>
+
+    <div class="ba rv">
+      <div class="box before">
+        <h3>❌ Antes</h3>
+        <ul>
+          <li><span>✕</span> Informações espalhadas</li>
+          <li><span>✕</span> Controles manuais</li>
+          <li><span>✕</span> Dificuldade para acompanhar orçamento</li>
+          <li><span>✕</span> Falta de visão consolidada</li>
+          <li><span>✕</span> Tempo perdido criando relatórios</li>
+          <li><span>✕</span> Dificuldade para identificar desvios</li>
+          <li><span>✕</span> Reuniões baseadas apenas em percepção</li>
+        </ul>
+      </div>
+      <div class="box after">
+        <h3>✅ Depois</h3>
+        <ul>
+          <li><span>✓</span> Informações organizadas</li>
+          <li><span>✓</span> Cronograma estruturado</li>
+          <li><span>✓</span> Backlog controlado</li>
+          <li><span>✓</span> Orçamento acompanhado</li>
+          <li><span>✓</span> Qualidade monitorada</li>
+          <li><span>✓</span> SLA acompanhado</li>
+          <li><span>✓</span> Dashboard executivo</li>
+          <li><span>✓</span> Mais clareza para tomar decisões</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. PARA QUEM É ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Para quem é</span>
+      <h2>O Kit foi pensado para quem trabalha com projetos de TI</h2>
+      <p class="lead">Se você precisa acompanhar projetos, esse Kit pode ajudar você a colocar mais organização e controle na sua rotina.</p>
+    </div>
+    <div class="tags rv">
+      <span class="tag">Gerentes de Projetos</span>
+      <span class="tag">Coordenadores de TI</span>
+      <span class="tag">Scrum Masters</span>
+      <span class="tag">PMOs</span>
+      <span class="tag">Líderes técnicos</span>
+      <span class="tag">Analistas de projetos</span>
+      <span class="tag">Consultores</span>
+      <span class="tag">Profissionais de tecnologia</span>
+      <span class="tag">Pequenas empresas de TI</span>
+      <span class="tag">Fábricas de software</span>
+      <span class="tag">Prestadores de serviços de tecnologia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. DEPOIMENTOS =====================
+     ATENÇÃO: os depoimentos abaixo são MODELOS.
+     Substitua por depoimentos reais de clientes antes de publicar a página.
+================================================================= -->
+<section style="background:var(--surface)">
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Depoimentos</span>
+      <h2>Quem utiliza uma ferramenta organizada percebe a diferença</h2>
+    </div>
+    <div class="grid g3 rv" style="margin-top:34px">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>“Eu precisava de uma forma mais simples de acompanhar prazo, tarefas e orçamento. O Kit facilitou bastante minha rotina e principalmente minhas reuniões de acompanhamento.”</p>
+        <p class="author">[Nome do cliente]<span>[Cargo]</span></p>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>“O que mais gostei foi ter várias informações do projeto organizadas em um único lugar. O Dashboard ajuda muito a ter uma visão rápida do andamento.”</p>
+        <p class="author">[Nome do cliente]<span>[Cargo]</span></p>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>“Eu já utilizava planilhas, mas precisava estruturar melhor o acompanhamento. A ferramenta me ajudou a ter mais clareza sobre prazos, tarefas e orçamento.”</p>
+        <p class="author">[Nome do cliente]<span>[Cargo]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11. QUEBRA DE OBJEÇÕES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Ficou com dúvida?</span>
+      <h2>As perguntas que provavelmente estão passando pela sua cabeça</h2>
+    </div>
+    <div class="mx rv" style="margin-top:30px">
+      <details class="acc" open>
+        <summary>“Mas eu já uso Excel.”</summary>
+        <div class="body">
+          <p>Ótimo. O Kit foi feito justamente para quem quer utilizar uma ferramenta prática de gestão sem precisar começar tudo do zero.</p>
+          <p>Você não está comprando simplesmente uma planilha em branco. Está adquirindo uma <b>estrutura pronta</b> para organizar a gestão do projeto.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“Parece complicado.”</summary>
+        <div class="body">
+          <p>A proposta é justamente o contrário. O Kit foi estruturado para ser simples, visual e prático: você preenche as informações necessárias e utiliza os controles disponíveis para acompanhar o projeto.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“Eu não gerencio projetos enormes.”</summary>
+        <div class="body">
+          <p>Não tem problema. A lógica de gestão continua sendo a mesma: prazo + tarefas + pessoas + orçamento + qualidade + acompanhamento. O Kit pode ser utilizado em projetos de diferentes tamanhos.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“Vale R$ 37?”</summary>
+        <div class="body">
+          <p>Pense no tempo que você pode gastar tentando criar sozinho:</p>
+          <ul>
+            <li>Estrutura e organização das abas</li>
+            <li>Fórmulas e indicadores</li>
+            <li>Controle financeiro</li>
+            <li>Controle de SLA</li>
+            <li>Dashboard</li>
+          </ul>
+          <p style="margin-top:12px">O objetivo do Kit é entregar essa estrutura já organizada para você começar.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12. OFERTA ===================== -->
+<section class="sec-offer" id="oferta">
+  <div class="wrap">
+    <div class="offer-final rv">
+      <span class="ribbon">Oferta desta página</span>
+      <h2 style="margin-bottom:6px">Kit de Gestão de Projetos de TI</h2>
+      <p style="color:var(--ink-3)">Com estrutura pronta para:</p>
+      <ul>
+        <li><span class="check">✓</span> Configuração do projeto</li>
+        <li><span class="check">✓</span> Cronograma</li>
+        <li><span class="check">✓</span> Backlog</li>
+        <li><span class="check">✓</span> Controle financeiro</li>
+        <li><span class="check">✓</span> Projeções</li>
+        <li><span class="check">✓</span> Qualidade e SLA</li>
+        <li><span class="check">✓</span> Dashboard executivo</li>
+        <li><span class="check">✓</span> Status e indicadores</li>
+      </ul>
+      <div class="price-row">
+        <span class="price-old">De R$ 67,00</span>
+        <span class="price-new"><small>R$</small>37<small style="font-size:20px">,00</small></span>
+      </div>
+      <div class="cta-block">
+        <a class="btn btn-wide" href="https://pay.kiwify.com.br/ah25cHM">COMPRAR AGORA — R$ 37</a>
+        <p class="cta-note">🔒 Compra segura · Acesso pelo checkout após a compra</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13. ANCORAGEM DE VALOR ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">Ancoragem de valor</span>
+      <h2>Quanto vale o tempo que você economiza?</h2>
+      <p class="lead">Imagine precisar criar sozinho, do zero:</p>
+    </div>
+    <ul class="anchor-list mx rv" style="max-width:760px">
+      <li><span class="check">→</span> Uma estrutura de cronograma</li>
+      <li><span class="check">→</span> Um controle de backlog</li>
+      <li><span class="check">→</span> Uma área financeira</li>
+      <li><span class="check">→</span> Um controle de qualidade</li>
+      <li><span class="check">→</span> Indicadores de SLA</li>
+      <li><span class="check">→</span> Um dashboard</li>
+      <li><span class="check">→</span> Fórmulas e cálculos</li>
+      <li><span class="check">→</span> Status e indicadores</li>
+    </ul>
+    <p class="center mx rv" style="margin-top:26px; font-size:18px">Você poderia passar horas construindo e ajustando tudo. <b>Com o Kit, a estrutura já está pronta.</b><br>Hoje você não precisa pagar R$ 67 — você pode adquirir por apenas <b>R$ 37</b>.</p>
+  </div>
+</section>
+
+<!-- ===================== 14. CONFIANÇA ===================== -->
+<section style="background:var(--surface)">
+  <div class="wrap center">
+    <div class="mx rv">
+      <span class="sec-tag">Simples assim</span>
+      <h2>Gestão não precisa ser complicada</h2>
+      <p class="lead">Você não precisa criar um sistema gigantesco, não precisa contratar uma ferramenta cara e não precisa passar dias montando fórmulas. Você precisa de uma estrutura que ajude você a:</p>
+    </div>
+    <div class="flow rv">
+      <span class="step">ORGANIZAR</span><span class="arw">→</span>
+      <span class="step">ACOMPANHAR</span><span class="arw">→</span>
+      <span class="step">IDENTIFICAR</span><span class="arw">→</span>
+      <span class="step">DECIDIR</span>
+    </div>
+    <p class="rv" style="margin-top:26px; color:var(--ink-3)">E é exatamente essa a proposta do Kit.</p>
+  </div>
+</section>
+
+<!-- ===================== 15. FAQ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="center mx rv">
+      <span class="sec-tag">FAQ</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="mx rv" style="margin-top:30px">
+      <details class="acc">
+        <summary>O que é o Kit de Gestão de Projetos de TI?</summary>
+        <div class="body"><p>É uma ferramenta em Excel estruturada para apoiar o gerenciamento de projetos de TI, reunindo controles de configuração, cronograma, backlog, financeiro, qualidade/SLA e dashboard.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Preciso saber Excel avançado?</summary>
+        <div class="body"><p>Não. O objetivo do Kit é oferecer uma estrutura prática e fácil de utilizar.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Posso usar em diferentes projetos?</summary>
+        <div class="body"><p>Sim. A estrutura pode ser adaptada para diferentes projetos de TI.</p></div>
+      </details>
+      <details class="acc">
+        <summary>O Kit possui controle financeiro?</summary>
+        <div class="body"><p>Sim. Existe uma área específica para acompanhamento de orçamento, realizado, saldo, percentual consumido e projeções.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Possui Dashboard?</summary>
+        <div class="body"><p>Sim. O Kit possui um Dashboard com indicadores executivos do projeto.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Posso acompanhar SLA?</summary>
+        <div class="body"><p>Sim. A área de Qualidade e SLA permite acompanhar ocorrências, severidade, prazos, cumprimento de SLA e retrabalho.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Como recebo o produto?</summary>
+        <div class="body"><p>Após realizar a compra, você recebe as instruções de acesso/entrega do produto.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Quanto custa?</summary>
+        <div class="body"><p>O valor promocional apresentado nesta oferta é <b>R$ 37,00</b> (de R$ 67,00).</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16. CTA FINAL ===================== -->
+<section class="final">
+  <div class="wrap">
+    <div class="mx rv">
+      <h2>Seu próximo projeto não precisa começar com uma planilha em branco</h2>
+      <p class="lead">Comece com uma estrutura pronta e tenha mais clareza sobre:</p>
+      <div class="words">
+        <span>PRAZOS</span><span>TAREFAS</span><span>ORÇAMENTO</span>
+        <span>QUALIDADE</span><span>SLA</span><span>RESULTADOS</span>
+      </div>
+      <p style="font-weight:800; font-size:20px; color:#fff; margin-bottom:4px">Kit de Gestão de Projetos de TI</p>
+      <div class="price-row">
+        <span class="price-old">De R$ 67,00</span>
+        <span class="price-new" style="color:#fff"><small>R$</small>37<small style="font-size:20px">,00</small></span>
+      </div>
+      <div class="cta-block">
+        <a class="btn btn-wide" href="https://pay.kiwify.com.br/ah25cHM">QUERO MEU KIT AGORA</a>
+        <p class="cta-note" style="color:#94a3b8">Comece a organizar melhor seus projetos hoje.</p>
+      </div>
+      <p style="margin-top:34px; font-size:clamp(17px,2.4vw,22px); font-weight:800; color:#dbe6fb">Menos tempo criando controles. Mais tempo gerenciando o projeto.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b style="color:#cbd5e1">Kit de Gestão de Projetos de TI</b></p>
+    <p style="margin:0">Dúvidas? Fale com o suporte antes da compra. · <a href="https://pay.kiwify.com.br/ah25cHM">Ir para o checkout</a></p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn" href="https://pay.kiwify.com.br/ah25cHM">QUERO MEU KIT — R$ 37</a>
+</div>
+
+<script>
+(function(){
+  // Barra fixa aparece após rolar o hero
+  var topbar = document.getElementById('topbar');
+  var hero = document.querySelector('.hero');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > hero.offsetHeight - 80) topbar.classList.add('on');
+    else topbar.classList.remove('on');
+  }, {passive:true});
+
+  // Animação de entrada
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // KPIs do dashboard (contagem + barras)
+  var kpiBox = document.getElementById('kpis');
+  var kpiIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      kpiIo.disconnect();
+      kpiBox.querySelectorAll('.bar i').forEach(function(bar){
+        bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+      kpiBox.querySelectorAll('[data-count]').forEach(function(el){
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var start = null, dur = 1100;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    });
+  }, {threshold:.35});
+  if (kpiBox) kpiIo.observe(kpiBox);
+})();
+</script>
+</body>
+</html>
